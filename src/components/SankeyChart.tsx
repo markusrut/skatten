@@ -2,15 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { sankey, sankeyLinkHorizontal, sankeyJustify } from 'd3-sankey'
 import type { SankeyGraph, FlowGroup, SankeyDetail } from '../lib/types'
 import { useMoney } from '../lib/period'
+import { ACCENT } from '../lib/colors'
 
-const GROUP_COLOR: Record<FlowGroup, string> = {
-  income: 'var(--color-income-500)',
-  cost: 'var(--color-cost-500)',
-  tax: 'var(--color-tax-500)',
-  owner: 'var(--color-owner-500)',
-  retain: 'var(--color-retain-500)',
-  hub: '#7c8aa3',
-}
+const GROUP_COLOR: Record<FlowGroup, string> = ACCENT
 
 interface DNode {
   id: string

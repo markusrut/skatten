@@ -1,15 +1,9 @@
 import type { TaxResult } from '../lib/types'
 import { pct } from '../lib/format'
 import { useMoney } from '../lib/period'
+import { ACCENT, type FlowAccent } from '../lib/colors'
 
-type Accent = 'income' | 'tax' | 'owner' | 'retain'
-
-const ring: Record<Accent, string> = {
-  income: 'var(--color-income-500)',
-  tax: 'var(--color-tax-500)',
-  owner: 'var(--color-owner-500)',
-  retain: 'var(--color-retain-500)',
-}
+type Accent = FlowAccent
 
 function Kpi({
   label,
@@ -29,10 +23,10 @@ function Kpi({
     <div className="relative overflow-hidden rounded-2xl border border-ink-700/70 bg-ink-850/70 px-4 py-3.5">
       <div
         className="absolute inset-x-0 top-0 h-0.5"
-        style={{ background: ring[accent] }}
+        style={{ background: ACCENT[accent] }}
       />
       <div className="flex items-center gap-2">
-        <span className="h-2 w-2 rounded-full" style={{ background: ring[accent] }} />
+        <span className="h-2 w-2 rounded-full" style={{ background: ACCENT[accent] }} />
         <span className="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
           {label}
         </span>
@@ -54,7 +48,7 @@ function Kpi({
         <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-ink-700">
           <div
             className="h-full rounded-full transition-[width] duration-500"
-            style={{ width: `${Math.min(100, share * 100)}%`, background: ring[accent] }}
+            style={{ width: `${Math.min(100, share * 100)}%`, background: ACCENT[accent] }}
           />
         </div>
       )}

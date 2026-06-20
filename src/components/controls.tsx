@@ -1,14 +1,15 @@
 import { useId } from 'react'
 import type { ReactNode } from 'react'
+import { ACCENT, type FlowAccent } from '../lib/colors'
 
-type Accent = 'income' | 'tax' | 'owner' | 'retain' | 'cost'
+type Accent = FlowAccent
 
-const accentVar: Record<Accent, string> = {
-  income: 'var(--color-income-500)',
-  tax: 'var(--color-tax-500)',
-  owner: 'var(--color-owner-500)',
-  retain: 'var(--color-retain-500)',
-  cost: 'var(--color-cost-500)',
+const accentText: Record<Accent, string> = {
+  income: 'text-income-400',
+  cost: 'text-cost-400',
+  tax: 'text-tax-400',
+  owner: 'text-owner-400',
+  retain: 'text-retain-400',
 }
 
 // ── Section panel ─────────────────────────────────────────────
@@ -81,7 +82,7 @@ export function Section({
               />
             </svg>
           )}
-          <span className="h-3.5 w-1 rounded-full" style={{ background: accentVar[accent] }} />
+          <span className="h-3.5 w-1 rounded-full" style={{ background: ACCENT[accent] }} />
           <div className="min-w-0">
             <h3 className="flex items-center gap-1.5 text-[13px] font-semibold tracking-wide text-slate-100">
               {title}
@@ -144,11 +145,49 @@ export function Slider({
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(Number(e.target.value))}
-        style={{ ['--accent' as string]: accentVar[accent] }}
+        style={{ ['--accent' as string]: ACCENT[accent] }}
       />
       {help && <p className="mt-1 text-[10.5px] leading-snug text-slate-500">{help}</p>}
     </label>
   )
+}
+
+// ── Select ────────────────────────────────────────────────────
+export function Select<T extends string>({
+  label,
+  value,
+  onChange,
+  options,
+  disabled,
+}: {
+  label: string
+  value: T
+  onChange: (v: T) => void
+  options: { value: T; label: string }[]
+  disabled?: boolean
+}) {
+  return (
+    <label className={`block ${disabled ? 'opacity-40' : ''}`}>
+      <span className="mb-1 block text-[12px] text-slate-300">{label}</span>
+      <select
+        value={value}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.value as T)}
+        className="w-full rounded-lg border border-ink-600 bg-ink-900/70 px-3 py-1.5 text-[13px] text-slate-100 outline-none focus:border-ink-500"
+      >
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+
+// ── Summary amount chip (collapsed-section header value) ───────
+export function SummaryAmount({ accent, children }: { accent: Accent; children: ReactNode }) {
+  return <span className={`tnum text-[12px] font-semibold ${accentText[accent]}`}>{children}</span>
 }
 
 // ── Numeric field ─────────────────────────────────────────────
@@ -209,7 +248,7 @@ export function Toggle({
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className="relative h-5 w-9 shrink-0 rounded-full transition-colors"
-        style={{ background: checked ? accentVar[accent] : 'var(--color-ink-600)' }}
+        style={{ background: checked ? ACCENT[accent] : 'var(--color-ink-600)' }}
       >
         <span
           className="absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform"
@@ -249,7 +288,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             className="flex-1 rounded-md px-2 py-1 text-[11.5px] font-medium whitespace-nowrap transition-colors"
             style={{
-              background: active ? accentVar[accent] : 'transparent',
+              background: active ? ACCENT[accent] : 'transparent',
               color: active ? '#06080d' : '#94a3b8',
             }}
           >
